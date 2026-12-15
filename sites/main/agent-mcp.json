@@ -1,0 +1,1 @@
+{"available":false,"front_man":"resolution_assessor","network":"resolution_evidence_exchange","protocol":"nsdeploy-agent-mcp/v1","read_actions":["assess_claim","get_evidence_packet","get_calibration","list_desks"],"reason":"Static bundle; a public MCP facade requires an application host."}

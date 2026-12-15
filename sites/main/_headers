@@ -1,0 +1,24 @@
+# Cloudflare Pages headers for the claim desk.
+# Public agent artifacts are readable cross-origin (spec: CORS on manifest,
+# network, links, MCP descriptor, bridge manifest, and public data).
+# Explicit paths only: no mid-pattern splats, so semantics are unambiguous.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/resolution_evidence_exchange.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/bridge/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+# NOTE: /bridge/* must stay frameable by other agent sites (hidden-frame
+# action bridge). Do not add X-Frame-Options or CSP frame-ancestors here.

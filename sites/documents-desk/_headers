@@ -1,0 +1,16 @@
+# Cloudflare Pages headers for the documents evidence desk.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/documents_desk.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

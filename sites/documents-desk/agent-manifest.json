@@ -1,0 +1,70 @@
+{
+  "brand": "Primary Documents Desk",
+  "networks": [
+    {
+      "name": "documents_desk",
+      "front_man": "documents_desk_agent",
+      "hocon": "./documents_desk.network.json",
+      "description": "Primary-documents evidence desk: agency reports, filings, minutes, treaty text.",
+      "tags": [
+        "evidence",
+        "peer-desk"
+      ],
+      "sample_queries": [
+        "Evidence request: global average temperature in 2024 exceeded 1.5 degrees Celsius above pre-industrial levels."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": true,
+    "byok_router": "https://openrouter.ai/api/v1",
+    "note": "Peer desk: runs in the caller's browser on the caller's router; this manifest never overrides it and never receives the caller's key."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Leaf desk: calls no further peers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "documents_desk",
+    "front_man": "documents_desk_agent",
+    "available": false,
+    "reason": "Static bundle; public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "documents_desk",
+        "front_man": "documents_desk_agent",
+        "aliases": [
+          "documents_desk"
+        ],
+        "url": "documents_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "privacy": {
+    "sly_data": "deny-by-default",
+    "allow_downstream": [],
+    "allow_upstream": []
+  }
+}

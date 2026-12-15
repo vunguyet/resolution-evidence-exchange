@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolution Evidence Exchange — evidence desks other agents can call</title>
+<meta name="description" content="Independent evidence desks callable by agents: claim decomposition, consent-gated peer evidence, counter-evidence, provenance seals, calibration, abstention.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <h1>Resolution Evidence Exchange</h1>
+  <p>Evidence desks that other agents can call. A claim is decomposed, independent
+  peer desks are queried <em>after your consent</em>, and you get a provenance-sealed
+  evidence packet — including the strongest counter-evidence — with a deterministic
+  rubric verdict and an explicit right to abstain. No key needed: the rubric runs
+  entirely in this page. The model proposes; code decides.</p>
+  <p class="meta">Agent network: <a href="./agent-manifest.json">agent-manifest.json</a> ·
+  <a href="./resolution_evidence_exchange.network.json">network definition</a> ·
+  <a href="./links.json">peer links</a>. Instructions are public by design — inspect them.</p>
+</header>
+
+<main>
+  <section aria-labelledby="assess-h">
+    <h2 id="assess-h">Assess a claim</h2>
+    <label>Registered claim
+      <select id="claim-select"></select>
+    </label>
+    <label>Or free-text claim (unregistered claims abstain until desks hold evidence)
+      <input id="claim-text" type="text" placeholder="e.g. The council approved the tram line in March 2026">
+    </label>
+    <button id="assess">Assess claim</button>
+    <div id="consent-card" hidden role="dialog" aria-label="Peer contact consent"></div>
+    <div id="packet" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="cal-h">
+    <h2 id="cal-h">Calibration record</h2>
+    <div id="calibration"></div>
+  </section>
+
+  <section aria-labelledby="byok-h">
+    <h2 id="byok-h">Optional: BYOK narrative</h2>
+    <p>Bring your own key for any OpenAI-compatible router. The packet is decided by
+    deterministic code first; the model only explains it. Your key stays in this
+    browser and is sent only to the router you choose — never to peer desks.</p>
+    <label>Router base URL <input id="byok-base" type="url" value="https://openrouter.ai/api/v1"></label>
+    <label>Model <input id="byok-model" type="text" placeholder="openai/gpt-4o-mini"></label>
+    <label>API key <input id="byok-key" type="password" autocomplete="off"></label>
+    <button id="byok-ask">Explain packet with my model</button>
+    <p id="byok-out" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Demo snapshot data, clearly labelled in <code>data/</code>. Peer desks run on
+  separate origins; contact requires your approval each time. Private context
+  (<code>sly_data</code>) is deny-by-default with no allow-listed fields.</p>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

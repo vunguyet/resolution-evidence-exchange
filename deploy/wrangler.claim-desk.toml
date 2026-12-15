@@ -1,0 +1,7 @@
+# Cloudflare Pages project: claim desk (main origin).
+# Deploy from repo root: npx wrangler pages deploy --config deploy/wrangler.claim-desk.toml
+# Project name determines the https://<name>.pages.dev origin; if the name is
+# taken at signup, pick another and redo the URL swap (see ../DEPLOY.md).
+name = "ree-claim-desk"
+pages_build_output_dir = "../sites/main"
+compatibility_date = "2026-12-12"

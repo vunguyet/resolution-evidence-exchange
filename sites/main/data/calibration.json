@@ -1,0 +1,74 @@
+{
+  "note": "Illustrative seed data, assembled 2026-12-12 and modelled on the operator's December 2026 evidence-mining work. Probabilities and outcomes are example data, NOT a verified track record; replace with the desk's real adjudication history before claiming calibration. Only past-dated calls carry an outcome and enter the Brier score; pending calls are listed unscored until they resolve. Abstentions are excluded from the score and counted separately.",
+  "abstentions": 3,
+  "calls": [
+    {
+      "claim": "Rhine at Kaub below 85 cm on 2026-12-07",
+      "date": "2026-12-04",
+      "outcome": 1,
+      "probability": 0.72
+    },
+    {
+      "claim": "Central Park daily minimum at or below 38 F on 2026-12-06",
+      "date": "2026-12-04",
+      "outcome": 1,
+      "probability": 0.66
+    },
+    {
+      "claim": "Warsaw temperature at or below 0 C on 2026-12-05 evening",
+      "date": "2026-12-04",
+      "outcome": 1,
+      "probability": 0.58
+    },
+    {
+      "claim": "UK monthly GDP growth in October 2026 at least 0.1%",
+      "date": "2026-12-10",
+      "outcome": 1,
+      "probability": 0.55
+    },
+    {
+      "claim": "Sotheby's Turner lot exceeds high estimate",
+      "date": "2026-12-05",
+      "outcome": 0,
+      "probability": 0.52
+    },
+    {
+      "claim": "Spain peninsular demand record on 2026-12-08",
+      "date": "2026-12-06",
+      "outcome": 0,
+      "probability": 0.47
+    }
+  ],
+  "pending": [
+    {
+      "claim": "Transformers library releases v5.28.0 by 2026-12-12",
+      "date": "2026-12-11",
+      "probability": 0.61
+    },
+    {
+      "claim": "Denver KDEN at or below -8 C at 12:00 UTC 2026-12-13",
+      "date": "2026-12-11",
+      "probability": 0.63
+    },
+    {
+      "claim": "French athlete top 3, Le Grand-Bornand pursuit 2026-12-12",
+      "date": "2026-12-11",
+      "probability": 0.67
+    },
+    {
+      "claim": "Norwegian wins Le Grand-Bornand mass start 2026-12-13",
+      "date": "2026-12-11",
+      "probability": 0.43
+    },
+    {
+      "claim": "Haneda RJTT at least 11 C at 03:00 UTC 2026-12-13",
+      "date": "2026-12-11",
+      "probability": 0.44
+    },
+    {
+      "claim": "Chicago KORD at least 2 C at 12:00 UTC 2026-12-13",
+      "date": "2026-12-11",
+      "probability": 0.62
+    }
+  ]
+}

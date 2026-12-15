@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "resolution_evidence_exchange"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "../site-actions.js"
+  }
+}

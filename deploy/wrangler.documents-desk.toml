@@ -1,0 +1,4 @@
+# Cloudflare Pages project: documents evidence desk (peer origin).
+name = "ree-documents-desk"
+pages_build_output_dir = "../sites/documents-desk"
+compatibility_date = "2026-12-12"

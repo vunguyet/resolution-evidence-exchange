@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local tooling state
+.wrangler/
+.playwright/
+*.log
+
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Media / recordings (kept out of the repo)
+video/
+*.mp4
+*.webm
+
+# OS noise
+.DS_Store
+Thumbs.db

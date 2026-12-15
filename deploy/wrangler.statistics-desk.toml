@@ -1,0 +1,4 @@
+# Cloudflare Pages project: statistics evidence desk (peer origin).
+name = "ree-statistics-desk"
+pages_build_output_dir = "../sites/statistics-desk"
+compatibility_date = "2026-12-12"

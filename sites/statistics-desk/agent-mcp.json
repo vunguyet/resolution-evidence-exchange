@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "statistics_desk",
+  "front_man": "statistics_desk_agent",
+  "available": false,
+  "reason": "Static bundle; public MCP facade requires an application host."
+}

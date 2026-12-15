@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Lets Node tests import the site modules; browsers ignore this file."
+}

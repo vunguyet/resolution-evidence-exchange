@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bridge test caller — Resolution Evidence Exchange</title></head>
+<body>
+<h1>Bridge test caller</h1>
+<p>Serve this page from a <em>different origin</em> than the claim desk
+(e.g. <code>python3 -m http.server 8093 --directory tests</code>, then open
+<code>http://127.0.0.1:8093/caller.html</code> while
+<code>node tools/serve.mjs</code> runs the desks). It loads the claim desk's
+action bridge in a hidden frame and speaks nsdeploy-actions-v1 to it, the
+way another agent site's runtime would. Edit <code>BRIDGE_URL</code> below
+for the deployed desk.</p>
+<p>
+  <button data-action="catalog">catalog</button>
+  <button data-action="list_desks">list_desks</button>
+  <button data-action="get_calibration">get_calibration</button>
+  <button data-action="get_evidence_packet">get_evidence_packet</button>
+  <button data-action="assess_claim">assess_claim (consent-required)</button>
+</p>
+<pre id="out">connecting…</pre>
+<script type="module">
+const BRIDGE_URL = "http://127.0.0.1:8080/bridge/action-bridge.html";
+const PROTOCOL = "nsdeploy-actions-v1";
+const out = document.getElementById("out");
+const log = (label, value) => {
+  out.textContent = label + "\n" + JSON.stringify(value, null, 2);
+};
+
+const frame = document.createElement("iframe");
+frame.hidden = true;
+frame.title = "Site action bridge";
+frame.sandbox = "allow-scripts allow-same-origin";
+frame.src = BRIDGE_URL;
+document.body.append(frame);
+const bridgeOrigin = new URL(BRIDGE_URL).origin;
+
+let port = null;
+let seq = 0;
+const pending = new Map();
+window.addEventListener("message", (event) => {
+  if (port || event.source !== frame.contentWindow
+      || event.origin !== bridgeOrigin
+      || event.data?.protocol !== PROTOCOL || event.data?.type !== "ready") return;
+  const channel = new MessageChannel();
+  port = channel.port1;
+  port.onmessage = ({ data }) => {
+    const resolve = pending.get(data.id);
+    if (resolve) { pending.delete(data.id); resolve(data); }
+  };
+  frame.contentWindow.postMessage({ protocol: PROTOCOL, type: "connect" },
+    bridgeOrigin, [channel.port2]);
+  log("connected to", BRIDGE_URL);
+});
+
+function request(type, payload = {}) {
+  return new Promise((resolve) => {
+    const id = ++seq;
+    pending.set(id, resolve);
+    port.postMessage({ ...payload, id, type });
+  });
+}
+
+document.querySelectorAll("button").forEach((button) => {
+  button.onclick = async () => {
+    if (!port) { log("not connected yet", null); return; }
+    const action = button.dataset.action;
+    if (action === "catalog") { log("catalog", await request("catalog")); return; }
+    const args = action === "assess_claim"
+      ? { claim: "Global average temperature in 2024 exceeded 1.5 degrees Celsius above pre-industrial levels." }
+      : {};
+    log(action, await request("execute", {
+      name: action, args, requestId: "caller-" + Date.now() + "-" + seq, slyData: {},
+    }));
+  };
+});
+</script>
+</body></html>
